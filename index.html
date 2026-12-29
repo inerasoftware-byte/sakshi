@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Diagram Maker</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#eef2f6;color:#16263d;font:16px/1.5 system-ui,sans-serif}
@@ -17,11 +20,13 @@ button:disabled{opacity:.5}
 #sheet{overflow:auto;padding:16px;border:1px solid #9aabc0;background:#fff linear-gradient(#dde6f1 1px,transparent 1px) 0 0/22px 22px}
 #sheet svg{display:block;margin:auto;max-width:100%;height:auto}
 #explain{white-space:pre-wrap;background:#fff;padding:16px;border:1px solid #9aabc0}
-[hidden]{display:none}
+#install{background:#fff;border:1px solid #9aabc0;border-radius:6px;padding:0 12px 12px;margin-bottom:16px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
+<div id="install" hidden><button type="button" id="installbtn">Download app</button><button type="button" id="installclose">Not now</button><div id="installhelp" role="status"></div></div>
 <h1>Diagram Maker</h1>
 <form id="form">
 <label for="topic">Topic</label>
@@ -43,5 +48,6 @@ button:disabled{opacity:.5}
 </main>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
 <script src="app.js"></script>
+<script src="install.js"></script>
 </body>
 </html>
