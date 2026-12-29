@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagram Maker</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f6;color:#16263d;font:16px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:24px 16px}
+h1{margin:0 0 16px;font-size:28px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input{width:100%;padding:12px;border:1px solid #9aabc0;border-radius:6px;font:inherit}
+button{margin:12px 8px 0 0;padding:11px 18px;border:0;border-radius:6px;background:#1d4ed8;color:#fff;font:inherit;cursor:pointer}
+button:disabled{opacity:.5}
+#status{min-height:24px;margin:12px 0}
+#sheet{overflow:auto;padding:16px;border:1px solid #9aabc0;background:#fff linear-gradient(#dde6f1 1px,transparent 1px) 0 0/22px 22px}
+#sheet svg{display:block;margin:auto;max-width:100%;height:auto}
+#explain{white-space:pre-wrap;background:#fff;padding:16px;border:1px solid #9aabc0}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Diagram Maker</h1>
+<form id="form">
+<label for="topic">Topic</label>
+<input id="topic" maxlength="1500" required placeholder="Online library management system">
+<label for="type">Diagram type (optional)</label>
+<input id="type" list="types" maxlength="100" placeholder="Leave empty to choose automatically">
+<datalist id="types"><option>Use case diagram<option>Context diagram<option>ER diagram<option>Activity diagram<option>System architecture diagram<option>Sequence diagram<option>Class diagram<option>Data flow diagram<option>Flowchart</datalist>
+<button id="go">Generate diagram</button>
+</form>
+<p id="status" role="status"></p>
+<section id="result" hidden>
+<h2 id="title"></h2>
+<div id="sheet"></div>
+<button id="download">Download PNG</button><button id="copy">Copy image</button>
+<h3>Explanation</h3>
+<div id="explain"></div>
+<button id="copytext">Copy text</button>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
